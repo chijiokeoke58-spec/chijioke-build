@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Port Harcourt Luxury — Exclusive Real Estate</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          serif: ['"Playfair Display"', 'serif'],
+          sans: ['"Inter"', 'sans-serif'],
+        },
+        colors: {
+          'ph-bg': '#f6f6f4',
+          'ph-dark': '#000000',
+          'ph-card': '#ffffff',
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body { background-color: #f6f6f4; color: #333; }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+  }
+
+  /* Visible keyboard focus everywhere — buttons, links, inputs */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #000;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Nav underline hover */
+  .nav-link {
+    position: relative;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: -2px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .25s ease;
+  }
+  .nav-link:hover::after,
+  .nav-link[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+
+  /* FAQ chevron rotation */
+  .faq-chevron { transition: transform .25s ease; }
+  .faq-item[data-open="true"] .faq-chevron { transform: rotate(180deg); }
+  .faq-answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .3s ease;
+  }
+  .faq-item[data-open="true"] .faq-answer { grid-template-rows: 1fr; }
+  .faq-answer > div { overflow: hidden; }
+
+  /* Mobile menu slide */
+  #mobile-menu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .35s ease;
+  }
+  #mobile-menu[data-open="true"] { max-height: 420px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+
+  /* Floating WhatsApp button */
+  @keyframes wa-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45); }
+    70% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
+  }
+  #wa-float {
+    animation: wa-pulse 2.5s ease-out infinite;
+  }
+  #wa-float:hover,
+  #wa-float:focus-visible {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #wa-float { animation: none; }
+  }
+</style>
+</head>
+<body class="font-sans antialiased text-gray-800">
+
+<!-- ============ HEADER ============ -->
+<header class="fixed top-0 left-0 right-0 z-50 px-4 py-4 sm:px-6 md:px-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="glass-card rounded-[28px] sm:rounded-full px-5 py-3 sm:px-6 flex items-center justify-between shadow-sm">
+      <a href="#top" class="font-serif text-lg sm:text-xl font-semibold leading-tight text-ph-dark">
+        PORT HARCOURT<br class="sm:hidden">
+        <span class="hidden sm:inline"><br></span>
+        LUXURY
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <a href="#top" class="nav-link text-ph-dark" aria-current="page">Home</a>
+        <a href="#residences" class="nav-link text-gray-600 hover:text-ph-dark transition-colors">Properties</a>
+        <a href="#why-us" class="nav-link text-gray-600 hover:text-ph-dark transition-colors">About</a>
+        <a href="#contact" class="nav-link text-gray-600 hover:text-ph-dark transition-colors">Contact</a>
+      </nav>
+
+      <a href="https://wa.me/2348001234567" target="_blank" rel="noopener"
+         class="hidden md:inline-flex bg-ph-dark text-white text-sm font-medium px-6 py-2.5 rounded-full hover:bg-gray-800 active:bg-gray-900 transition-colors">
+        WhatsApp Us
+      </a>
+
+      <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"
+              class="md:hidden inline-flex flex-col justify-center items-center gap-[5px] w-9 h-9 -mr-1"
+              aria-label="Open menu">
+        <span class="menu-line block w-5 h-0.5 bg-ph-dark transition-transform"></span>
+        <span class="menu-line block w-5 h-0.5 bg-ph-dark transition-opacity"></span>
+        <span class="menu-line block w-5 h-0.5 bg-ph-dark transition-transform"></span>
+      </button>
+    </div>
+
+    <!-- Mobile menu panel -->
+    <nav id="mobile-menu" data-open="false" class="md:hidden mt-2">
+      <div class="glass-card rounded-3xl px-6 py-5 flex flex-col gap-1 text-base font-medium shadow-sm">
+        <a href="#top" class="py-2.5 text-ph-dark border-b border-black/5">Home</a>
+        <a href="#residences" class="py-2.5 text-gray-700 border-b border-black/5">Properties</a>
+        <a href="#why-us" class="py-2.5 text-gray-700 border-b border-black/5">About</a>
+        <a href="#contact" class="py-2.5 text-gray-700">Contact</a>
+        <a href="https://wa.me/2348001234567" target="_blank" rel="noopener"
+           class="mt-3 text-center bg-ph-dark text-white font-medium px-6 py-3 rounded-full hover:bg-gray-800 active:bg-gray-900 transition-colors">
+          WhatsApp Us — +234 800 123 4567
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="top" class="relative pt-28 sm:pt-36 pb-14 sm:pb-20 px-4 sm:px-6 md:px-8 flex flex-col items-center text-center">
+  <div class="max-w-4xl mx-auto z-10 mb-8 sm:mb-12">
+    <h1 class="font-serif text-4xl leading-[1.05] sm:text-6xl md:text-7xl mb-4 text-ph-dark">LUXURY LIVING REDEFINED</h1>
+    <p class="text-base sm:text-lg md:text-xl text-gray-700">Discover exclusive homes in Port Harcourt's prime locations</p>
+  </div>
+
+  <div class="relative w-full max-w-7xl mx-auto rounded-[28px] sm:rounded-3xl overflow-hidden aspect-[4/3] sm:aspect-[16/9] md:aspect-[21/9]">
+    <img src="images/hero.jpeg" alt="Waterfront luxury villa with infinity pool at sunset" class="w-full h-full object-cover">
+
+    <!-- Stats: floating pills on desktop, tucked into the image corner on mobile -->
+    <div class="absolute top-4 left-4 sm:top-10 sm:left-10 glass-card rounded-2xl px-4 py-3 sm:p-6">
+      <div class="text-2xl sm:text-4xl font-serif font-bold text-ph-dark leading-none mb-1">350+</div>
+      <div class="text-[10px] sm:text-xs font-semibold tracking-wider text-gray-800 uppercase">Properties Sold</div>
+    </div>
+
+    <div class="absolute top-4 right-4 sm:top-10 sm:right-10 glass-card rounded-2xl px-4 py-3 sm:p-6 text-center sm:min-w-[200px]">
+      <div class="text-2xl sm:text-4xl font-serif font-bold text-ph-dark leading-none mb-1">98%</div>
+      <div class="text-[10px] sm:text-xs font-semibold tracking-wider text-gray-800 uppercase">Client Satisfaction</div>
+    </div>
+  </div>
+
+  <a href="#residences"
+     class="mt-8 sm:-mt-10 sm:mb-2 bg-ph-dark text-white px-7 py-3.5 sm:px-8 sm:py-4 rounded-full font-medium inline-flex items-center gap-2 hover:bg-gray-800 active:bg-gray-900 transition-colors shadow-lg">
+    <span>Discover more</span>
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+  </a>
+</section>
+
+<!-- ============ POPULAR RESIDENCES ============ -->
+<section id="residences" class="py-14 sm:py-20 px-4 sm:px-6 md:px-8 max-w-7xl mx-auto text-center">
+  <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl mb-10 sm:mb-12 text-ph-dark">Popular Residences</h2>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-10 sm:mb-12">
+    <article class="group bg-white rounded-3xl overflow-hidden shadow-sm text-left transition-shadow hover:shadow-lg">
+      <div class="overflow-hidden aspect-video">
+        <img src="images/old-gra.jpeg" alt="Gated villa estate in Old GRA, Port Harcourt" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+      </div>
+      <div class="p-6">
+        <h3 class="font-bold text-lg sm:text-xl mb-2 text-ph-dark">Old GRA — Exclusive Villas &amp; Mansions</h3>
+        <p class="text-sm text-gray-600">Private, gated estates with mature gardens and round-the-clock security.</p>
+      </div>
+    </article>
+
+    <article class="group bg-white rounded-3xl overflow-hidden shadow-sm text-left transition-shadow hover:shadow-lg">
+      <div class="overflow-hidden aspect-video">
+        <img src="images/peter-odili.jpeg" alt="The Odili Residences apartment tower on Peter Odili Road" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+      </div>
+      <div class="p-6">
+        <h3 class="font-bold text-lg sm:text-xl mb-2 text-ph-dark">Peter Odili Road — Modern Luxury Apartments</h3>
+        <p class="text-sm text-gray-600">High-rise living with river views, close to the city's business district.</p>
+      </div>
+    </article>
+
+    <article class="group bg-white rounded-3xl overflow-hidden shadow-sm text-left transition-shadow hover:shadow-lg">
+      <div class="overflow-hidden aspect-video">
+        <img src="images/woji.jpeg" alt="Waterfront estate with private dock in Woji" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+      </div>
+      <div class="p-6">
+        <h3 class="font-bold text-lg sm:text-xl mb-2 text-ph-dark">Woji — Riverside &amp; Gated Communities</h3>
+        <p class="text-sm text-gray-600">Waterfront homes with private moorings inside a secured community.</p>
+      </div>
+    </article>
+  </div>
+
+  <a href="#contact" class="inline-block bg-ph-dark text-white px-8 py-4 rounded-full font-medium hover:bg-gray-800 active:bg-gray-900 transition-colors">
+    View all properties
+  </a>
+</section>
+
+<!-- ============ WHY CHOOSE US ============ -->
+<section id="why-us" class="py-14 sm:py-20 px-4 sm:px-6 md:px-8 max-w-7xl mx-auto">
+  <div class="bg-white rounded-[32px] sm:rounded-[40px] overflow-hidden flex flex-col md:flex-row shadow-sm">
+    <div class="w-full md:w-1/2 aspect-[4/3] md:aspect-auto">
+      <img src="images/why-choose-us.jpeg" alt="Modern villa with rooftop pool" class="w-full h-full object-cover">
+    </div>
+    <div class="w-full md:w-1/2 p-6 sm:p-10 md:p-16 flex flex-col justify-center">
+      <div class="text-xs sm:text-sm font-semibold tracking-wider text-gray-500 uppercase mb-3 sm:mb-4">Feature</div>
+      <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl mb-6 sm:mb-10 text-ph-dark leading-tight">Why Choose Port Harcourt Luxury</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+        <div class="bg-ph-bg rounded-2xl p-6">
+          <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mb-4 shadow-sm">
+            <svg class="w-6 h-6 text-ph-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+          </div>
+          <h4 class="font-bold text-sm mb-2 text-ph-dark uppercase tracking-wide">Local Expertise</h4>
+          <p class="text-sm text-gray-600">Deep, current knowledge of the Port Harcourt property market.</p>
+        </div>
+        <div class="bg-ph-bg rounded-2xl p-6">
+          <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mb-4 shadow-sm">
+            <svg class="w-6 h-6 text-ph-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+          </div>
+          <h4 class="font-bold text-sm mb-2 text-ph-dark uppercase tracking-wide">Personalized Service</h4>
+          <p class="text-sm text-gray-600">A dedicated agent guides you from first viewing to closing.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MEET THE TEAM ============ -->
+<section class="py-14 sm:py-20 px-4 sm:px-6 md:px-8 max-w-7xl mx-auto text-center bg-[#FAF8F5]">
+  <div class="max-w-4xl mx-auto mb-8 sm:mb-12">
+    <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl mb-4 text-ph-dark">Meet Our Team</h2>
+    <p class="text-base sm:text-lg text-gray-700">Our agents bring decades of combined local expertise to Port Harcourt's luxury real estate market.</p>
+  </div>
+  <div class="relative rounded-[22px] overflow-hidden shadow-lg">
+    <img src="images/team.jpeg" alt="The Port Harcourt Luxury real estate team" class="w-full h-auto object-cover">
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="py-14 sm:py-20 px-4 sm:px-6 md:px-8 max-w-7xl mx-auto flex flex-col md:flex-row gap-8 md:gap-12">
+  <div class="w-full md:w-1/3">
+    <div class="text-xs sm:text-sm font-semibold tracking-wider text-gray-500 uppercase mb-4">Frequently Asked</div>
+    <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl text-ph-dark leading-tight">Frequently Asked Questions</h2>
+  </div>
+
+  <div class="w-full md:w-2/3 space-y-3">
+    <div class="faq-item border-b border-gray-300 pb-4" data-open="false">
+      <button type="button" class="faq-toggle w-full flex justify-between items-center gap-4 py-2 text-left font-semibold text-ph-dark" aria-expanded="false">
+        What is the process for buying a property?
+        <svg class="faq-chevron w-5 h-5 text-gray-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+      </button>
+      <div class="faq-answer">
+        <div>
+          <p class="mt-3 text-sm text-gray-600 pr-8">
+            We start with a consultation to understand your budget and must-haves, shortlist matching properties, arrange private viewings, then handle offer negotiation, due diligence, and paperwork through to closing. Most purchases complete within 4–8 weeks.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item border-b border-gray-300 pb-4" data-open="true">
+      <button type="button" class="faq-toggle w-full flex justify-between items-center gap-4 py-2 text-left font-semibold text-ph-dark" aria-expanded="true">
+        Do you offer property management?
+        <svg class="faq-chevron w-5 h-5 text-gray-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+      </button>
+      <div class="faq-answer">
+        <div>
+          <p class="mt-3 text-sm text-gray-600 pr-8">
+            Yes. Our management service covers tenant sourcing and screening, rent collection, maintenance coordination, and periodic property inspections, with a monthly report so you always know how your investment is performing.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item border-b border-gray-300 pb-4" data-open="false">
+      <button type="button" class="faq-toggle w-full flex justify-between items-center gap-4 py-2 text-left font-semibold text-ph-dark" aria-expanded="false">
+        Can I schedule a private viewing?
+        <svg class="faq-chevron w-5 h-5 text-gray-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+      </button>
+      <div class="faq-answer">
+        <div>
+          <p class="mt-3 text-sm text-gray-600 pr-8">
+            Yes — every listing can be viewed privately by appointment. Message us on WhatsApp or use the contact form below and an agent will confirm a time within 24 hours.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item border-b border-gray-300 pb-4" data-open="false">
+      <button type="button" class="faq-toggle w-full flex justify-between items-center gap-4 py-2 text-left font-semibold text-ph-dark" aria-expanded="false">
+        What are the current market trends in Port Harcourt?
+        <svg class="faq-chevron w-5 h-5 text-gray-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+      </button>
+      <div class="faq-answer">
+        <div>
+          <p class="mt-3 text-sm text-gray-600 pr-8">
+            Waterfront and gated-estate properties in areas like Old GRA and Woji continue to see the strongest demand, while new apartment developments along Peter Odili Road are drawing interest from professionals. Ask an agent for current pricing in a specific neighbourhood.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="py-14 sm:py-20 px-4 sm:px-6 md:px-8 max-w-7xl mx-auto">
+  <div class="bg-white rounded-[32px] sm:rounded-[40px] p-6 sm:p-10 md:p-16 flex flex-col md:flex-row gap-10 md:gap-12 shadow-sm">
+    <div class="w-full md:w-1/3">
+      <div class="text-xs sm:text-sm font-semibold tracking-wider text-gray-500 uppercase mb-4">Contact Us</div>
+      <h2 class="font-serif text-4xl sm:text-5xl text-ph-dark leading-tight">Get in Touch</h2>
+    </div>
+
+    <form class="w-full md:w-1/3 space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="name" class="sr-only">Name</label>
+          <input id="name" name="name" type="text" placeholder="Name" required
+                 class="w-full rounded-md border-gray-300 bg-gray-50 focus:border-ph-dark focus:ring-ph-dark sm:text-sm">
+        </div>
+        <div>
+          <label for="email" class="sr-only">Email</label>
+          <input id="email" name="email" type="email" placeholder="Email" required
+                 class="w-full rounded-md border-gray-300 bg-gray-50 focus:border-ph-dark focus:ring-ph-dark sm:text-sm">
+        </div>
+      </div>
+      <div>
+        <label for="phone" class="sr-only">Phone Number</label>
+        <input id="phone" name="phone" type="tel" placeholder="Phone Number"
+               class="w-full rounded-md border-gray-300 bg-gray-50 focus:border-ph-dark focus:ring-ph-dark sm:text-sm">
+      </div>
+      <div>
+        <label for="message" class="sr-only">Message</label>
+        <textarea id="message" name="message" placeholder="Message" rows="3" required
+                  class="w-full rounded-md border-gray-300 bg-gray-50 focus:border-ph-dark focus:ring-ph-dark sm:text-sm"></textarea>
+      </div>
+      <button type="submit"
+              class="w-full bg-ph-dark text-white font-medium py-3 rounded-md hover:bg-gray-800 active:bg-gray-900 transition-colors">
+        Send Message
+      </button>
+      <p id="form-status" class="text-sm text-gray-500" aria-live="polite"></p>
+    </form>
+
+    <div class="w-full md:w-1/3 space-y-6 text-sm">
+      <div>
+        <strong class="block text-ph-dark mb-1">Email:</strong>
+        <a class="text-gray-600 hover:text-ph-dark transition-colors" href="mailto:info@phluxuryrealestate.com">info@phluxuryrealestate.com</a>
+      </div>
+      <div>
+        <strong class="block text-ph-dark mb-1">Phone:</strong>
+        <a class="text-gray-600 hover:text-ph-dark transition-colors" href="tel:+2348001234567">+234 800 123 4567</a>
+      </div>
+      <div>
+        <strong class="block text-ph-dark mb-1">Address:</strong>
+        <span class="text-gray-600">123 Luxury Lane, Port Harcourt, Nigeria</span>
+      </div>
+      <div class="flex space-x-4 pt-2">
+        <a href="#" aria-label="Facebook" class="w-9 h-9 bg-ph-dark text-white rounded-full flex items-center justify-center hover:bg-gray-800 active:bg-gray-900 transition-colors">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="#" aria-label="Twitter" class="w-9 h-9 bg-ph-dark text-white rounded-full flex items-center justify-center hover:bg-gray-800 active:bg-gray-900 transition-colors">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+        </a>
+        <a href="#" aria-label="Instagram" class="w-9 h-9 bg-ph-dark text-white rounded-full flex items-center justify-center hover:bg-gray-800 active:bg-gray-900 transition-colors">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="border-t border-gray-300 py-10 px-4 sm:px-6 md:px-8">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8 mb-8">
+    <div class="w-full md:w-auto">
+      <h4 class="font-bold text-sm mb-4 text-ph-dark">Quick Links</h4>
+      <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-gray-600">
+        <a href="#residences" class="hover:text-ph-dark transition-colors">Properties</a>
+        <a href="#why-us" class="hover:text-ph-dark transition-colors">About</a>
+        <a href="#" class="hover:text-ph-dark transition-colors">News</a>
+        <a href="#" class="hover:text-ph-dark transition-colors">Careers</a>
+        <a href="#contact" class="hover:text-ph-dark transition-colors">Contact</a>
+      </div>
+    </div>
+
+    <div class="w-full md:w-auto">
+      <h4 class="font-bold text-sm mb-4 text-ph-dark">Newsletter Signup</h4>
+      <form class="flex max-w-sm">
+        <label for="newsletter-email" class="sr-only">Enter your email</label>
+        <input id="newsletter-email" type="email" placeholder="Enter your email" required
+               class="w-full rounded-l-md border-gray-300 bg-white focus:border-ph-dark focus:ring-ph-dark sm:text-sm">
+        <button type="submit"
+                class="bg-ph-dark text-white px-6 py-2 rounded-r-md font-medium hover:bg-gray-800 active:bg-gray-900 transition-colors">
+          Sign Up
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2 pt-6 border-t border-gray-300 text-xs text-gray-500">
+    <p>Port Harcourt Luxury Real Estate</p>
+    <p id="copyright">Copyright © 2026. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- ============ FLOATING WHATSAPP BUTTON ============ -->
+<a href="https://wa.me/2348001234567?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20a%20property"
+   target="_blank" rel="noopener" id="wa-float" aria-label="Chat with us on WhatsApp"
+   class="fixed bottom-5 right-5 sm:bottom-8 sm:right-8 z-50 w-14 h-14 rounded-full bg-[#25D366] text-white
+          flex items-center justify-center shadow-lg hover:bg-[#1fbf5c] active:bg-[#1aa652]
+          transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black">
+  <svg viewBox="0 0 32 32" class="w-7 h-7" fill="currentColor" aria-hidden="true">
+    <path d="M16.001 3C9.107 3 3.5 8.607 3.5 15.5c0 2.42.694 4.68 1.897 6.59L3 29l7.09-2.36a12.44 12.44 0 005.911 1.51h.005c6.894 0 12.5-5.607 12.5-12.5S22.895 3 16.001 3zm0 22.72h-.004a10.2 10.2 0 01-5.2-1.424l-.373-.222-3.868 1.287 1.302-3.767-.243-.386a10.19 10.19 0 01-1.575-5.708c0-5.647 4.596-10.243 10.246-10.243 2.736 0 5.307 1.067 7.242 3.003a10.17 10.17 0 013 7.246c0 5.648-4.597 10.244-10.247 10.244h-.28zm5.61-7.664c-.307-.154-1.816-.897-2.098-1-.281-.103-.486-.154-.69.154-.205.308-.792 1-.971 1.205-.179.205-.358.231-.665.077-.307-.154-1.296-.478-2.469-1.523-.913-.814-1.529-1.82-1.708-2.128-.179-.308-.019-.474.135-.627.138-.138.307-.359.46-.539.154-.179.205-.307.307-.512.103-.205.052-.384-.026-.538-.077-.154-.69-1.664-.945-2.28-.249-.6-.502-.52-.69-.53l-.588-.01c-.205 0-.538.077-.82.385s-1.075 1.05-1.075 2.562 1.1 2.972 1.254 3.177c.154.205 2.166 3.31 5.25 4.64.734.317 1.306.507 1.752.649.736.234 1.406.201 1.936.122.59-.088 1.816-.742 2.072-1.46.256-.716.256-1.33.18-1.459-.077-.128-.282-.205-.59-.359z"/>
+  </svg>
+</a>
+
+<script>
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuLines = menuToggle.querySelectorAll('.menu-line');
+
+  function setMenu(open) {
+    mobileMenu.dataset.open = open;
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menuLines[0].style.transform = open ? 'translateY(7px) rotate(45deg)' : '';
+    menuLines[1].style.opacity = open ? '0' : '1';
+    menuLines[2].style.transform = open ? 'translateY(-7px) rotate(-45deg)' : '';
+  }
+
+  menuToggle.addEventListener('click', () => {
+    setMenu(mobileMenu.dataset.open !== 'true');
+  });
+
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => setMenu(false));
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.dataset.open === 'true';
+      item.dataset.open = String(!isOpen);
+      btn.setAttribute('aria-expanded', String(!isOpen));
+    });
+  });
+
+  // Contact form (no backend wired up — confirms receipt in-page)
+  const contactForm = document.querySelector('#contact form');
+  const formStatus = document.getElementById('form-status');
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    formStatus.textContent = "Thanks — we'll get back to you within one business day.";
+    contactForm.reset();
+  });
+
+  // Newsletter form
+  const newsletterForm = document.querySelector('footer form');
+  newsletterForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const btn = newsletterForm.querySelector('button');
+    const original = btn.textContent;
+    btn.textContent = 'Subscribed';
+    setTimeout(() => { btn.textContent = original; }, 2500);
+    newsletterForm.reset();
+  });
+
+  // Dynamic copyright year
+  document.getElementById('copyright').textContent = `Copyright © ${new Date().getFullYear()}. All rights reserved.`;
+</script>
+</body>
+</html>
